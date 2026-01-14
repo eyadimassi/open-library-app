@@ -1,0 +1,21 @@
+<app-search-bar (searchRequest)="onSearch($event)"></app-search-bar>
+
+<div class="container">
+  <div *ngFor="let book of booksList" class="book-card" (click)="showDetails(book)">
+    
+    <div class="image-container">
+       <img *ngIf="book.cover_id || book.cover_i" 
+           [src]="'https://covers.openlibrary.org/b/id/' + (book.cover_id || book.cover_i) + '-M.jpg'" 
+           alt="Couverture">
+      <div *ngIf="!book.cover_id && !book.cover_i" class="no-image">
+        Pas d'image
+      </div>
+    </div>
+
+    <div class="info">
+      <h3>{{ book.title }}</h3>
+      <p>Année : {{ book.first_publish_year }}</p>
+    </div>
+
+  </div>
+</div>

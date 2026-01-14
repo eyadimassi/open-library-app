@@ -1,0 +1,35 @@
+<div class="details-container" *ngIf="book; else loading">
+  
+  <div class="header-section">
+    <a routerLink="/" class="back-btn">⬅ Retour à la liste</a>
+    
+    <h1>{{ book.title }}</h1>
+    <h3 *ngIf="book.subtitle">{{ book.subtitle }}</h3>
+  </div>
+
+  <div class="content-section">
+    <div class="image-col">
+      <img *ngIf="book.covers && book.covers.length > 0" 
+           [src]="'https://covers.openlibrary.org/b/id/' + book.covers[0] + '-L.jpg'" 
+           alt="Couverture">
+      
+      <div *ngIf="!book.covers || book.covers.length === 0" class="no-image">
+        Pas d'image
+      </div>
+    </div>
+
+    <div class="info-col">
+      <p><strong>Année de première édition :</strong> {{ book.first_publish_date || book.created?.value?.substring(0,4) || 'Non spécifiée' }}</p>
+      
+      <div class="description">
+        <h4>Description :</h4>
+        <p>{{ getCleanDescription(book.description) }}</p>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<ng-template #loading>
+  <p class="loading-text">Chargement des détails du livre...</p>
+</ng-template>

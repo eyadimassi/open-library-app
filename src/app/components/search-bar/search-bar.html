@@ -1,0 +1,16 @@
+<div class="search-container">
+  <!-- Champ Titre -->
+  <input 
+    type="text" 
+    placeholder="Rechercher par titre..." 
+    [(ngModel)]="title"
+  >
+  <select [(ngModel)]="year">
+    <!-- La valeur par défaut est null ou undefined -->
+    <option [ngValue]="undefined">Choisir une année...</option>
+    
+    <!-- IMPORTANT : Utilisez [ngValue] ici -->
+    <option *ngFor="let y of yearsList" [ngValue]="y">{{ y }}</option>
+  </select>
+  <button (click)="search()">Rechercher</button>
+</div>

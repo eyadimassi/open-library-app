@@ -1,0 +1,68 @@
+.container {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 35px;
+  padding: 20px 50px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.book-card {
+  background: white;
+  border-radius: 25px; 
+  overflow: hidden;
+  border: 1px solid #f0f0f0;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.05); 
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); 
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.book-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 20px 30px rgba(255, 154, 158, 0.2); 
+}
+
+.image-container {
+  height: 260px;
+  background: #fff5f5; 
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 15px;
+}
+
+.image-container img {
+  max-height: 100%;
+  border-radius: 10px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.info {
+  padding: 20px;
+  text-align: center;
+}
+
+h3 {
+  font-size: 1.1rem;
+  color: #4a4a4a;
+  margin-bottom: 8px;
+  font-weight: 700;
+}
+
+p {
+  color: #ff9a9e;
+  font-weight: 600;
+  background: #fff0f1;
+  display: inline-block;
+  padding: 5px 15px;
+  border-radius: 15px;
+  font-size: 0.9rem;
+}
+
+.no-image {
+  color: #cbaacb;
+  font-weight: bold;
+}
